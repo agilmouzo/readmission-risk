@@ -352,4 +352,3 @@ Código: [Licencia MIT](LICENSE).
 Antonio Gil Mouzo · [LinkedIn](https://www.linkedin.com/in/antonio-gil-mouzo/) · [GitHub](https://github.com/agilmouzo)
 
 Las preguntas y comentarios son bienvenidos.
-EOF
