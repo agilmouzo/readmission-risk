@@ -406,6 +406,7 @@ def main() -> None:
                 ),
             ),
             delta_color="off",
+            delta_arrow="off",
         )
         st.markdown(
             demo_look.risk_bar_html(

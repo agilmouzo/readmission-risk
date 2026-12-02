@@ -47,3 +47,12 @@ def test_example_survives_a_language_switch_and_can_be_undone(
     app.button(key="example_start").click().run()
     assert app.number_input(key="inpatient").value == 2
     assert app.selectbox(key="insulin_es").value == "Steady"
+
+
+def test_example_sets_every_dropdown_of_the_language_in_use(
+    real_like_artifact, tmp_path, monkeypatch
+):
+    app = _app(real_like_artifact, tmp_path, monkeypatch)
+    app.button(key="example_lower").click().run()
+    for key in ("gender", "admission_type", "admission_source", "a1c", "insulin", "payer"):
+        assert app.selectbox(key=f"{key}_en").value == demo_examples.LOWER[key]

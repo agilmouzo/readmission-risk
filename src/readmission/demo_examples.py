@@ -112,12 +112,18 @@ def apply(state, values: dict, langs=("en", "es")) -> None:
     """Write one example into the session state (call it from a button callback).
 
     Number and text inputs are set directly. Drop-downs keep their value under `value_<key>`
-    and their widget under `<key>_<lang>`: the widget is dropped so it reads the new value.
+    and their widget under `<key>_<lang>`: the widget of the language in use is set directly
+    (dropping it is not enough, the browser keeps showing the old choice) and the other
+    language's is dropped, so it reads `value_<key>` when it is drawn.
     """
+    current = state.get("lang", "en")
     for key, value in values.items():
         if key in DIRECT_KEYS:
             state[key] = value
-        else:
-            state[f"value_{key}"] = value
-            for lang in langs:
+            continue
+        state[f"value_{key}"] = value
+        for lang in langs:
+            if lang == current:
+                state[f"{key}_{lang}"] = value
+            else:
                 state.pop(f"{key}_{lang}", None)
