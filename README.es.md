@@ -347,3 +347,9 @@ Estudio original: Strack, B. et al. (2014). *Impact of HbA1c Measurement on Hosp
 Rates: Analysis of 70,000 Clinical Database Patient Records.* BioMed Research International.
 
 Código: [Licencia MIT](LICENSE).
+
+## Autor
+Antonio Gil Mouzo · [LinkedIn](https://www.linkedin.com/in/antonio-gil-mouzo/) · [GitHub](https://github.com/agilmouzo)
+
+Las preguntas y comentarios son bienvenidos.
+EOF
