@@ -331,4 +331,3 @@ Code: [MIT License](LICENSE).
 Antonio Gil Mouzo · [LinkedIn](https://www.linkedin.com/in/antonio-gil-mouzo/) · [GitHub](https://github.com/agilmouzo)
 
 Questions and feedback are welcome.
-EOF
