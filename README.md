@@ -25,7 +25,8 @@ the first load after a period of inactivity can take a minute. It is available i
   one by one. The 10% of patients it ranks highest are readmitted **28.5%** of the time, against
   **11.2%** overall (2.5× more). Overall discrimination is modest (AUC-ROC 0.68).
 - **Delivered as:** reproducible training and evaluation scripts, SHAP explanations, a subgroup
-  analysis, a documented prediction API (FastAPI + Docker) and a web demo (Streamlit).
+  analysis, a documented prediction API (FastAPI + Docker), a web demo (Streamlit) and an
+  illustrative net-saving analysis for hospital use.
 - **Quality:** 142 tests, ruff, CI on Python 3.11 and 3.13.
 
 ## Try it
@@ -121,9 +122,9 @@ flagged patients really come back. Flagging more patients finds more readmission
 flags (80%) are false alarms. (The 28.6% precision of the threshold rule and the 28.5% of the
 top decile differ slightly because the threshold flags 9.7% of patients, not exactly 10%.)
 
-Calibration is good (slope 1.06, expected calibration error 0.007): a predicted 20% risk
-corresponds to about 20% of those patients being readmitted. That holds for the group as a
-whole: it does not mean the figure for one patient is equally precise. The model separates
+Calibration is good (slope 1.06, expected calibration error 0.007): in the tenth of
+patients with the highest predicted risk the model predicted 27% on average and 28.5% were
+readmitted. That holds for the group as a whole: it does not mean the figure for one patient is equally precise. The model separates
 patients only modestly, so an individual estimate can be far from what happens to that person.
 
 **Subgroups.** There is no meaningful difference by gender or between the two large race groups
@@ -173,7 +174,7 @@ project):
   visit and follow-up calls) cost 298 per patient in a study of 321 Medicare patients
   ([Care Transitions Intervention](https://pmc.ncbi.nlm.nih.gov/articles/PMC4026506)). The
   tables below also use 100, 1,000 and 3,000.
-- *Effect, e = 20%.* Comprehensive programmes cut the readmission rate from about 22% to 15%
+- *Effect, e = 20%.* Comprehensive programmes cut the readmission rate of higher-risk patients from about 22% to 15%
   in a [review of US studies](https://www.wsipp.wa.gov/ReportFile/1587/Wsipp_Reducing-Hospital-Readmissions-A-Review-of-the-Evidence_Report.pdf)
   (about 30% fewer), while a 2025 meta-analysis of brief post-discharge calls
   ([news summary](https://www.healthday.com/healthpro-news/postdischarge-contacts-do-not-reduce-30-day-ed-visits-readmissions))
@@ -206,14 +207,17 @@ falls to about 0.10, close to the break-even probability of 0.099. Treating ever
 | 3,000 | nobody | nobody | nobody |
 
 When the intervention is very cheap, treating everybody is as good as using the model. When it is
-very expensive, almost nothing pays off. The model helps in between, which is also where
-intensive programmes usually sit. Run `python -m readmission.hospital_value` to reproduce the
+very expensive, almost nothing pays off. The model helps in between. Run `python -m readmission.hospital_value` to reproduce the
 tables (it writes `reports/hospital_value.csv`).
 
 **What this does not show.**
 - The costs are American and from a few studies; Spanish costs would differ.
 - The effect is assumed equal for every risk level. A real programme could work better or worse
   in the patients the model flags.
+- The effect sizes come from studies with other populations and follow-up windows (the
+  transitional care study followed patients for six months), not from 30-day readmissions of
+  diabetic patients.
+- The savings are point estimates from one test set, without confidence intervals.
 - It ignores harms, staff and bed capacity, and how long the effect lasts.
 - A readmission in the data is any readmission within 30 days, planned or not, so not all of
   them can be prevented.

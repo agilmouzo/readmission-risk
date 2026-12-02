@@ -29,8 +29,8 @@ un minuto. Está disponible en español e inglés.)
   **28,5 %** de las veces, frente al **11,2 %** del total (2,5 veces más). La capacidad global de
   discriminación es modesta (AUC-ROC 0,68).
 - **Se entrega como:** scripts reproducibles de entrenamiento y evaluación, explicaciones SHAP, un
-  análisis por subgrupos, una API de predicción documentada (FastAPI + Docker) y una demo web
-  (Streamlit).
+  análisis por subgrupos, una API de predicción documentada (FastAPI + Docker), una demo web
+  (Streamlit) y un análisis ilustrativo de ahorro neto para uso hospitalario.
 - **Calidad:** 142 tests, ruff, CI en Python 3.11 y 3.13.
 
 ## Pruébalo
@@ -129,8 +129,8 @@ más reingresos (47 %), pero la mayoría de las marcas (80 %) son falsas alarmas
 28,6 % de la regla por umbral y el 28,5 % del primer decil difieren un poco porque el umbral marca
 al 9,7 % de los pacientes, no exactamente al 10 %.)
 
-La calibración es buena (pendiente 1,06, error de calibración esperado 0,007): un riesgo predicho
-del 20 % corresponde a que aproximadamente el 20 % de esos pacientes reingrese. Esto vale para el
+La calibración es buena (pendiente 1,06, error de calibración esperado 0,007): en el décimo de
+pacientes con mayor riesgo predicho, el modelo estimó de media un 27 % y reingresó un 28,5 %. Esto vale para el
 grupo en conjunto: no significa que la cifra de un paciente concreto sea igual de precisa. El modelo separa a
 los pacientes solo de forma modesta, así que una estimación individual puede quedar lejos de lo que
 le ocurra a esa persona.
@@ -185,7 +185,7 @@ resultado de este proyecto):
   hospital, una visita a domicilio y llamadas de seguimiento) costó 298 por paciente en un estudio
   con 321 pacientes de Medicare ([Care Transitions Intervention](https://pmc.ncbi.nlm.nih.gov/articles/PMC4026506)).
   Las tablas siguientes también usan 100, 1.000 y 3.000.
-- *Efecto, e = 20 %.* Los programas completos redujeron la tasa de reingreso de cerca del 22 % al
+- *Efecto, e = 20 %.* Los programas completos redujeron la tasa de reingreso de los pacientes de mayor riesgo de cerca del 22 % al
   15 % en una [revisión de estudios de EE. UU.](https://www.wsipp.wa.gov/ReportFile/1587/Wsipp_Reducing-Hospital-Readmissions-A-Review-of-the-Evidence_Report.pdf)
   (alrededor de un 30 % menos), mientras que un metaanálisis de 2025 sobre llamadas breves tras el
   alta ([resumen en prensa](https://www.healthday.com/healthpro-news/postdischarge-contacts-do-not-reduce-30-day-ed-visits-readmissions))
@@ -218,14 +218,17 @@ lugar de 94.600, así que el modelo aporta unos 54.000 por cada 1.000 altas.
 | 3.000 | nadie | nadie | nadie |
 
 Cuando la intervención es muy barata, tratar a todos es tan bueno como usar el modelo. Cuando es
-muy cara, casi nada compensa. El modelo ayuda en el término medio, que es también donde suelen
-estar los programas intensivos. Ejecuta `python -m readmission.hospital_value` para reproducir
+muy cara, casi nada compensa. El modelo ayuda en el término medio. Ejecuta `python -m readmission.hospital_value` para reproducir
 las tablas (escribe `reports/hospital_value.csv`).
 
 **Lo que esto no demuestra.**
 - Los costes son estadounidenses y salen de pocos estudios; los costes españoles serían distintos.
 - Se supone el mismo efecto en todos los niveles de riesgo. Un programa real podría funcionar
   mejor o peor en los pacientes que marca el modelo.
+- Los efectos proceden de estudios con otras poblaciones y otros plazos de seguimiento (el estudio
+  de transición asistencial siguió a los pacientes seis meses), no de reingresos a 30 días de
+  pacientes diabéticos.
+- Los ahorros son estimaciones puntuales de un solo conjunto de test, sin intervalos de confianza.
 - No cuenta los daños, el personal ni la capacidad de camas, ni cuánto dura el efecto.
 - Un reingreso en los datos es cualquier reingreso en 30 días, planificado o no, así que no todos
   se pueden evitar.
