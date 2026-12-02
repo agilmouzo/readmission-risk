@@ -24,7 +24,7 @@ with the model. Details and figures are in the [README](README.md) and in `repor
   groups), HbA1c and glucose results, diabetes medication, insurance type and medical specialty.
 - **Output:** a probability between 0 and 1, and a flag `high_risk` that is true when the
   probability is above a fixed threshold (0.1971).
-- **Owner:** the author of the repository (GitHub: agilmouzo). Personal portfolio project, MIT
+- **Owner:** Antonio Gil Mouzo (GitHub: agilmouzo). Personal portfolio project, MIT
   licence.
 
 ## Intended use
@@ -55,7 +55,7 @@ Test set, 95% confidence intervals from resampling patients:
 | AUC-ROC | 0.676 (0.660–0.690) |
 | AUC-PR (random = 0.112) | 0.234 (0.211–0.257) |
 | Brier score | 0.094 (0.090–0.098) |
-| Readmission rate in the 10% highest-risk patients | 28.5% vs. 11.2% overall (lift 2.5x) |
+| Readmission rate in the 10% highest-risk patients | 28.5% vs. 11.2% on average (lift 2.5x) |
 
 At the high-risk threshold the model flags 9.7% of test patients, with precision 28.6% and recall
 24.9%. Calibration is good for the group as a whole (slope 1.06, expected calibration error

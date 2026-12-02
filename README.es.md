@@ -26,7 +26,7 @@ un minuto. Está disponible en español e inglés.)
   varios grupos.
 - **Resultado, con honestidad:** el modelo sirve para *ordenar* pacientes por riesgo, no para
   predecirlos uno a uno. El 10 % de pacientes que clasifica como de mayor riesgo reingresa el
-  **28,5 %** de las veces, frente al **11,2 %** del total (2,5 veces más). La capacidad global de
+  **28,5 %** de las veces, frente al **11,2 %** de media (2,5 veces más). La capacidad global de
   discriminación es modesta (AUC-ROC 0,68).
 - **Se entrega como:** scripts reproducibles de entrenamiento y evaluación, explicaciones SHAP, un
   análisis por subgrupos, una API de predicción documentada (FastAPI + Docker), una demo web
@@ -112,7 +112,7 @@ entrenamiento. Los intervalos al 95 % salen de remuestrear pacientes, no filas.
 | AUC-ROC | 0,676 (0,660–0,690) |
 | AUC-PR (aleatorio = 0,112) | 0,234 (0,211–0,257) |
 | Puntuación de Brier | 0,094 (0,090–0,098) |
-| Tasa de reingreso en el 10 % de pacientes de mayor riesgo | 28,5 % frente a 11,2 % del total (lift 2,5×) |
+| Tasa de reingreso en el 10 % de pacientes de mayor riesgo | 28,5 % frente a 11,2 % de media (lift 2,5×) |
 | Proporción de todos los reingresos encontrados en ese 10 % | 25 % (en el 30 % superior: 51 %) |
 
 Puntos de operación (umbrales elegidos con predicciones fuera de muestra sobre el conjunto de

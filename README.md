@@ -23,7 +23,7 @@ the first load after a period of inactivity can take a minute. It is available i
   using cross-validation that never splits a patient across folds.
 - **Result, honestly:** the model is useful for *ranking* patients, not for predicting them
   one by one. The 10% of patients it ranks highest are readmitted **28.5%** of the time, against
-  **11.2%** overall (2.5× more). Overall discrimination is modest (AUC-ROC 0.68).
+  **11.2%** on average (2.5× more). Overall discrimination is modest (AUC-ROC 0.68).
 - **Delivered as:** reproducible training and evaluation scripts, SHAP explanations, a subgroup
   analysis, a documented prediction API (FastAPI + Docker), a web demo (Streamlit) and an
   illustrative net-saving analysis for hospital use.
@@ -107,7 +107,7 @@ resampling patients, not rows.
 | AUC-ROC | 0.676 (0.660–0.690) |
 | AUC-PR (random = 0.112) | 0.234 (0.211–0.257) |
 | Brier score | 0.094 (0.090–0.098) |
-| Readmission rate in the 10% highest-risk patients | 28.5% vs. 11.2% overall (lift 2.5×) |
+| Readmission rate in the 10% highest-risk patients | 28.5% vs. 11.2% on average (lift 2.5×) |
 | Share of all readmissions found in that 10% | 25% (top 30%: 51%) |
 
 Operating points (thresholds chosen on out-of-fold predictions over the training set):

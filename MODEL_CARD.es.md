@@ -27,7 +27,7 @@ acompaña al modelo. Los detalles y las figuras están en el [README](README.es.
   especialidad médica.
 - **Salida:** una probabilidad entre 0 y 1, y un indicador `high_risk` que es verdadero cuando la
   probabilidad supera un umbral fijo (0,1971).
-- **Responsable:** el autor del repositorio (GitHub: agilmouzo). Proyecto personal de portfolio,
+- **Responsable:** Antonio Gil Mouzo (GitHub: agilmouzo). Proyecto personal de portfolio,
   licencia MIT.
 
 ## Uso previsto
@@ -59,7 +59,7 @@ Conjunto de test, con intervalos de confianza al 95 % obtenidos remuestreando pa
 | AUC-ROC | 0,676 (0,660–0,690) |
 | AUC-PR (aleatorio = 0,112) | 0,234 (0,211–0,257) |
 | Puntuación de Brier | 0,094 (0,090–0,098) |
-| Tasa de reingreso en el 10 % de pacientes de mayor riesgo | 28,5 % frente a 11,2 % del total (lift 2,5×) |
+| Tasa de reingreso en el 10 % de pacientes de mayor riesgo | 28,5 % frente a 11,2 % de media (lift 2,5×) |
 
 Con el umbral de alto riesgo, el modelo marca al 9,7 % de los pacientes de test, con precisión del
 28,6 % y recall del 24,9 %. La calibración es buena para el grupo en conjunto (pendiente 1,06,
