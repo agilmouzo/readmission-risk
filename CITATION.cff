@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Readmission risk: 30-day hospital readmission for diabetic patients"
+type: software
+authors:
+  - family-names: "Gil Mouzo"
+    given-names: "Antonio"
+repository-code: "https://github.com/agilmouzo/readmission-risk"
+url: "https://agilmou-readmission-risk.streamlit.app/"
+license: MIT
+version: "0.1.0"
+abstract: >-
+  Educational machine learning project that estimates the risk of hospital
+  readmission within 30 days for patients with diabetes, using the UCI
+  Diabetes 130-US Hospitals dataset (1999-2008). Includes patient-level
+  validation, calibration and subgroup analysis, SHAP explanations, a FastAPI
+  service, a bilingual Streamlit demo and a model card. Not a clinical tool.
+keywords:
+  - machine learning
+  - healthcare
+  - hospital readmission
+  - diabetes
+  - LightGBM
+  - SHAP
+  - FastAPI
