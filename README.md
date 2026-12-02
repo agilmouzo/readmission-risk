@@ -326,3 +326,9 @@ Original study: Strack, B. et al. (2014). *Impact of HbA1c Measurement on Hospit
 Rates: Analysis of 70,000 Clinical Database Patient Records.* BioMed Research International.
 
 Code: [MIT License](LICENSE).
+
+## Author
+Antonio Gil Mouzo · [LinkedIn](https://www.linkedin.com/in/antonio-gil-mouzo/) · [GitHub](https://github.com/agilmouzo)
+
+Questions and feedback are welcome.
+EOF
