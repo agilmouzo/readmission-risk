@@ -27,7 +27,7 @@ the first load after a period of inactivity can take a minute. It is available i
 - **Delivered as:** reproducible training and evaluation scripts, SHAP explanations, a subgroup
   analysis, a documented prediction API (FastAPI + Docker), a web demo (Streamlit) and an
   illustrative net-saving analysis for hospital use.
-- **Quality:** 149 tests, ruff, CI on Python 3.11 and 3.13.
+- **Quality:** 151 tests, ruff, CI on Python 3.11 and 3.13.
 
 ## Try it
 **Online:** the [live demo](https://agilmou-readmission-risk.streamlit.app/).
@@ -52,7 +52,7 @@ pre-filled, so you can try it without knowing the dataset:
 ```bash
 pip install -e ".[dev]"
 python scripts/download_data.py                  # downloads the dataset from UCI into data/raw/
-pytest                                           # 149 tests
+pytest                                           # 151 tests
 python -m readmission.train                      # patient-level CV, saves models/model.joblib
 python -m readmission.evaluate                   # opens the test set ONCE; tables and figures in reports/
 python -m readmission.explain                    # SHAP explanations on a training sample
