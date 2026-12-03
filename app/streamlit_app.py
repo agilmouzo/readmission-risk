@@ -124,10 +124,12 @@ def main() -> None:
     left, right = st.columns([3, 2], gap="large")
     with left:
         st.caption(text["examples_title"])
+        shown = demo_examples.active(st.session_state, lang)
         for column, (name, values) in zip(st.columns(3), demo_examples.EXAMPLES, strict=True):
             column.button(
                 text[f"example_{name}"],
                 key=f"example_{name}",
+                type="primary" if name == shown else "secondary",
                 use_container_width=True,
                 on_click=demo_examples.apply,
                 args=(st.session_state, values),

@@ -127,3 +127,25 @@ def apply(state, values: dict, langs=("en", "es")) -> None:
                 state[f"{key}_{lang}"] = value
             else:
                 state.pop(f"{key}_{lang}", None)
+
+
+def current(state, lang: str) -> dict:
+    """The form as it stands: the live widget values, or the opening values for a widget not
+    drawn yet."""
+    values = {}
+    for key, start in START.items():
+        if key in DIRECT_KEYS:
+            value = state.get(key, start)
+            values[key] = value.strip() if isinstance(value, str) else value
+        else:
+            values[key] = state.get(f"{key}_{lang}", state.get(f"value_{key}", start))
+    return values
+
+
+def active(state, lang: str) -> str | None:
+    """Id of the example the form matches exactly, or None once any value has been changed."""
+    now = current(state, lang)
+    for name, values in EXAMPLES:
+        if now == values:
+            return name
+    return None

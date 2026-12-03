@@ -56,3 +56,35 @@ def test_example_sets_every_dropdown_of_the_language_in_use(
     app.button(key="example_lower").click().run()
     for key in ("gender", "admission_type", "admission_source", "a1c", "insulin", "payer"):
         assert app.selectbox(key=f"{key}_en").value == demo_examples.LOWER[key]
+
+
+def _primary(app):
+    return [
+        n
+        for n, _ in demo_examples.EXAMPLES
+        if app.button(key=f"example_{n}").proto.type == "primary"
+    ]
+
+
+def test_the_matching_example_is_marked_until_something_changes(
+    real_like_artifact, tmp_path, monkeypatch
+):
+    app = _app(real_like_artifact, tmp_path, monkeypatch)
+    assert _primary(app) == ["start"]  # the form opens as the starting case
+    app.button(key="example_higher").click().run()
+    assert _primary(app) == ["higher"]
+    app.number_input(key="age").set_value(69).run()
+    assert _primary(app) == []
+    app.number_input(key="age").set_value(68).run()
+    assert _primary(app) == ["higher"]
+
+
+def test_a_dropdown_change_unmarks_the_example_and_language_keeps_it(
+    real_like_artifact, tmp_path, monkeypatch
+):
+    app = _app(real_like_artifact, tmp_path, monkeypatch)
+    app.button(key="example_lower").click().run()
+    app.radio(key="lang").set_value("es").run()
+    assert _primary(app) == ["lower"]
+    app.selectbox(key="insulin_es").set_value("Up").run()
+    assert _primary(app) == []

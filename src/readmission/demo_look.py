@@ -9,16 +9,17 @@ from __future__ import annotations
 
 from readmission import i18n
 
+# One stylesheet for both themes: colours that must follow light/dark use the system keywords
+# Canvas / CanvasText, which Streamlit switches together with its theme.
 CSS = """
 <style>
 .block-container { padding-top: 2.4rem; max-width: 1240px; }
-h1 { font-size: 2.05rem !important; letter-spacing: -0.02em; color: #0F172A; }
+h1 { font-size: 2.05rem !important; letter-spacing: -0.02em; }
 h3 { letter-spacing: -0.01em; }
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #FFFFFF; border-color: #DDE5EE; border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
-[data-testid="stMetricValue"] { font-size: 3rem; font-weight: 700; color: #0F766E; }
+[data-testid="stMetricValue"] { font-size: 3rem; font-weight: 700; color: #0D9488; }
 [data-testid="stColumn"]:has(#result-anchor), [data-testid="column"]:has(#result-anchor) {
     position: sticky; top: 3.5rem; align-self: flex-start;
 }
@@ -32,17 +33,18 @@ h3 { letter-spacing: -0.01em; }
     position: absolute; top: 1.7rem; left: 0; right: 0; height: 0.7rem; border-radius: 0.4rem;
     background: linear-gradient(90deg, #34D399 0%, #FBBF24 50%, #F87171 100%);
 }
-.rtick { position: absolute; top: 1.45rem; width: 2px; height: 1.2rem; background: #334155; }
+.rtick { position: absolute; top: 1.45rem; width: 2px; height: 1.2rem; background: CanvasText; }
 .rlabel {
     position: absolute; transform: translateX(-50%); white-space: nowrap;
-    font-size: 0.72rem; color: #475569; line-height: 1.1;
+    font-size: 0.72rem; line-height: 1.1;
+    color: color-mix(in srgb, CanvasText 70%, transparent);
 }
 .rlabel.up { top: 0; }
 .rlabel.down { top: 2.9rem; }
 .rdot {
     position: absolute; top: 1.5rem; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem;
-    border-radius: 50%; background: #0F172A; border: 3px solid #FFFFFF;
-    box-shadow: 0 0 0 1px #0F172A;
+    border-radius: 50%; background: CanvasText; border: 3px solid Canvas;
+    box-shadow: 0 0 0 1px CanvasText;
 }
 </style>
 """
